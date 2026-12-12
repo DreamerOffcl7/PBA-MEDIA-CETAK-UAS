@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kanji Minna no Nihongo II · Unit 26–36</title>
+<meta name="claude:search" content="Media belajar interaktif kosakata kanji bahasa Jepang tingkat pemula lanjutan, berdasarkan Minna no Nihongo Shokyuu II unit 26 sampai 36. Berisi kartu hafalan kata dan kanji tunggal dengan cara baca dan arti bahasa Indonesia, serta kuis tebak arti, tebak cara baca, dan tebak jumlah coretan, plus animasi urutan coretan kanji yang butuh internet. Tampilan papan tulis hijau, mirip aplikasi flashcard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2EF;--ink:#1D2B26;--muted:#5C6B65;--panel:#fff;--line:#CBD6D0;--board:#24473C;--chalk:#F4F7F2;--frame:#A87B4F;--red:#C8102E;--ok:#1E7B4A;--okbg:#DDF1E5;--bad:#B3261E;--badbg:#F9DEDC;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111815;--ink:#E6EEE9;--muted:#9AABA3;--panel:#1A2420;--line:#2D3C36;--board:#1E3D33;--okbg:#17352A;--badbg:#3A1D1B;--ok:#6FD39B;--bad:#FF9C94;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111815;--ink:#E6EEE9;--muted:#9AABA3;--panel:#1A2420;--line:#2D3C36;--board:#1E3D33;--okbg:#17352A;--badbg:#3A1D1B;--ok:#6FD39B;--bad:#FF9C94;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.seg{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;padding:9px;border-radius:10px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--board);color:var(--chalk)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips:empty{display:none}
+.chips button{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:.9rem;padding:5px 12px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);font-weight:700}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.board{position:relative;width:100%;min-height:290px;border:10px solid var(--frame);border-radius:10px;background:var(--board);color:var(--chalk);font:inherit;cursor:pointer;padding:26px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;margin-top:4px}
+.board .jp{font-size:clamp(2.6rem,12vw,4rem);font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.board .ro{font-size:1.6rem;font-weight:700}
+.board .id{font-size:1.25rem;color:#FFD9D4}
+.board .hint{font-size:.85rem;opacity:.7}
+.board .cat{position:absolute;top:10px;left:12px;font-size:.8rem;opacity:.75}
+.stamp{position:absolute;top:10px;right:12px;border:2px solid #FF8A80;color:#FF8A80;border-radius:6px;padding:0 8px;font-size:.85rem;transform:rotate(6deg)}
+.row{display:flex;gap:8px;margin-top:12px;align-items:center}
+.row .sp{flex:1;text-align:center;color:var(--muted);font-size:.9rem}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:700;padding:10px 14px;border-radius:12px;cursor:pointer}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+a.btn{text-decoration:none;display:inline-block}
+.sp{margin-top:12px;border:10px solid var(--frame);border-radius:10px;background:var(--board);color:var(--chalk);padding:12px;text-align:center}
+#hw{display:inline-block;width:220px;height:220px}
+.sg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.st{width:56px;text-align:center}
+.st svg{width:56px;height:56px;border:1px solid var(--line);background:var(--panel);border-radius:6px;color:var(--ink)}
+.st i{font-size:.7rem;font-style:normal;opacity:.8}
+.sm{font-size:.85rem;margin:10px 0 0}
+.sm a{color:#FFD9D4}
+.q{background:var(--board);color:var(--chalk);border:10px solid var(--frame);border-radius:10px;padding:24px 16px;text-align:center}
+.q .jp{font-size:clamp(2.2rem,10vw,3.2rem);font-weight:700;overflow-wrap:anywhere}
+.q .ro{opacity:.85;font-size:.9rem}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;padding:12px 14px;border-radius:12px;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.score{font-size:2.4rem;font-weight:700;margin:4px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.src{margin-top:28px;color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Kanji 漢字 Unit 26–36</h1>
+<p class="sub">Kata dan kanji tunggal dari Minna no Nihongo Shokyuu II, plus latihan jumlah coretan.</p>
+<div class="seg" role="tablist"><button role="tab" id="tK" aria-selected="true">Kartu hafalan</button><button role="tab" id="tQ" aria-selected="false">Kuis</button></div>
+<div class="chips" id="chips"></div>
+<div class="chips" id="ty"></div>
+<div class="chips" id="qt"></div>
+<section id="view"></section>
+<p class="src">Materi: みんなの日本語 初級II 漢字 (英語版), ユニット26–36, 3A Corporation. Kata dipilih dari daftar bacaan tiap unit; arti dalam bahasa Indonesia disusun oleh pembuat halaman ini, jadi cocokkan dengan bukumu. Jumlah coretan mengikuti standar umum. Animasi urutan coretan memakai Hanzi Writer dengan data hanzi-writer-data-jp (animCJK, Arphic Public License). Urutannya bisa sedikit berbeda dari bukumu, jadi tabel 書き方 tetap rujukan utama.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+<script>
+var D=[
+["絵","え","gambar / lukisan",26],["会議","かいぎ","rapat",26],["辞書","じしょ","kamus",26],["柔道","じゅうどう","judo",26],["駐車場","ちゅうしゃじょう","tempat parkir",26],["帽子","ぼうし","topi",26],["湯","ゆ","air panas",26],["遠い","とおい","jauh",26],["欲しい","ほしい","ingin punya",26],["遅れる","おくれる","terlambat",26],
+["景色","けしき","pemandangan",27],["声","こえ","suara",27],["台所","だいどころ","dapur",27],["道具","どうぐ","peralatan",27],["鳥","とり","burung",27],["昔","むかし","dahulu",27],["夢","ゆめ","mimpi",27],["泳ぐ","およぐ","berenang",27],["座る","すわる","duduk",27],["走る","はしる","berlari",27],["役に立つ","やくにたつ","berguna",27],["聞こえる","きこえる","terdengar",27],
+["形","かたち","bentuk",28],["習慣","しゅうかん","kebiasaan",28],["小説","しょうせつ","novel",28],["将来","しょうらい","masa depan",28],["力","ちから","tenaga / kekuatan",28],["熱","ねつ","demam / panas",28],["熱心な","ねっしんな","tekun / bersemangat",28],["眠い","ねむい","mengantuk",28],["優しい","やさしい","baik hati / lembut",28],["選ぶ","えらぶ","memilih",28],["通う","かよう","pergi-pulang rutin (ke)",28],["経験する","けいけんする","mengalami",28],
+["喫茶店","きっさてん","kedai kopi",29],["神社","じんじゃ","kuil Shinto",29],["妻","つま","istri (sendiri)",29],["忘れ物","わすれもの","barang tertinggal",29],["落とす","おとす","menjatuhkan / menghilangkan",29],["消える","きえる","padam / hilang",29],["汚れる","よごれる","menjadi kotor",29],["忘れる","わすれる","lupa",29],["割れる","われる","pecah",29],["全部","ぜんぶ","semuanya",29],["閉まる","しまる","tertutup",29],
+["お皿","おさら","piring",30],["机","つくえ","meja",30],["引き出し","ひきだし","laci",30],["箱","はこ","kotak",30],["予定","よてい","rencana / jadwal",30],["冷たい","つめたい","dingin (benda)",30],["置く","おく","meletakkan",30],["掛ける","かける","menggantung",30],["片づける","かたづける","merapikan",30],["復習する","ふくしゅうする","mengulang pelajaran",30],["予習する","よしゅうする","mempelajari lebih dulu",30],["予約する","よやくする","memesan / reservasi",30],
+["空港","くうこう","bandara",31],["作文","さくぶん","karangan",31],["事務所","じむしょ","kantor",31],["動物園","どうぶつえん","kebun binatang",31],["飛行機","ひこうき","pesawat terbang",31],["普通","ふつう","biasa / umum",31],["受ける","うける","mengikuti (ujian)",31],["卒業する","そつぎょうする","lulus",31],["連れて行く","つれていく","mengajak pergi",31],["残る","のこる","tersisa / tinggal",31],["教会","きょうかい","gereja",31],["始まる","はじまる","dimulai",31],
+["風","かぜ","angin",32],["星","ほし","bintang",32],["雪","ゆき","salju",32],["夕方","ゆうがた","sore hari",32],["牛乳","ぎゅうにゅう","susu sapi",32],["最近","さいきん","akhir-akhir ini",32],["勝つ","かつ","menang",32],["負ける","まける","kalah",32],["続ける","つづける","melanjutkan",32],["直す","なおす","memperbaiki",32],["治る","なおる","sembuh",32],["登る","のぼる","mendaki",32],
+["受付","うけつけ","meja penerima tamu",33],["角","かど","sudut / pojok jalan",33],["交通","こうつう","lalu lintas",33],["席","せき","tempat duduk",33],["荷物","にもつ","barang bawaan",33],["触る","さわる","menyentuh",33],["伝える","つたえる","menyampaikan",33],["投げる","なげる","melempar",33],["曲がる","まがる","berbelok",33],["入口","いりぐち","pintu masuk",33],["出口","でぐち","pintu keluar",33],["止まる","とまる","berhenti",33],
+["塩","しお","garam",34],["番号","ばんごう","nomor",34],["甘い","あまい","manis",34],["辛い","からい","pedas",34],["苦い","にがい","pahit",34],["細い","ほそい","kurus / ramping",34],["踊る","おどる","menari",34],["磨く","みがく","menggosok / menyikat",34],["乗り換える","のりかえる","berpindah kendaraan",34],["質問する","しつもんする","bertanya",34],["手伝う","てつだう","membantu",34],["見つかる","みつかる","ditemukan",34],
+["島","しま","pulau",35],["村","むら","desa",35],["葉","は","daun",35],["緑","みどり","hijau",35],["生活","せいかつ","kehidupan",35],["向こう","むこう","seberang / sana",35],["珍しい","めずらしい","langka / jarang",35],["変える","かえる","mengubah",35],["変わる","かわる","berubah",35],["捨てる","すてる","membuang",35],["拾う","ひろう","memungut",35],["港","みなと","pelabuhan",35],
+["工場","こうじょう","pabrik",36],["日記","にっき","buku harian",36],["耳","みみ","telinga",36],["歯","は","gigi",36],["野菜","やさい","sayuran",36],["低い","ひくい","rendah",36],["弱い","よわい","lemah",36],["若い","わかい","muda",36],["特別な","とくべつな","istimewa",36],["過ぎる","すぎる","melewati",36],["違う","ちがう","berbeda",36],["必ず","かならず","pasti / tanpa gagal",36],
+["絵","え・カイ","gambar",26,12,"k"],["議","ギ","rapat / pembahasan",26,20,"k"],["辞","ジ・や-める","kata / mengundurkan diri",26,13,"k"],["柔","ジュウ・やわ-らかい","lembut",26,9,"k"],["駐","チュウ","berhenti / parkir",26,15,"k"],["帽","ボウ","topi",26,12,"k"],["湯","ゆ・トウ","air panas",26,12,"k"],["横","よこ・オウ","samping",26,15,"k"],["遠","とお-い・エン","jauh",26,13,"k"],["欲","ほ-しい・ヨク","ingin",26,11,"k"],["遅","おく-れる・チ","terlambat",26,12,"k"],
+["景","ケイ","pemandangan",27,12,"k"],["色","いろ・ショク","warna",27,6,"k"],["声","こえ・セイ","suara",27,7,"k"],["所","ところ・ショ","tempat",27,8,"k"],["具","グ","alat",27,8,"k"],["鳥","とり・チョウ","burung",27,11,"k"],["昔","むかし・セキ","dahulu",27,8,"k"],["夢","ゆめ・ム","mimpi",27,13,"k"],["回","まわ-る・カイ","kali / berputar",27,6,"k"],["泳","およ-ぐ・エイ","berenang",27,8,"k"],["座","すわ-る・ザ","duduk",27,10,"k"],["走","はし-る・ソウ","berlari",27,7,"k"],["役","ヤク","peran / berguna",27,7,"k"],
+["形","かたち・ケイ","bentuk",28,7,"k"],["品","しな・ヒン","barang",28,9,"k"],["慣","な-れる・カン","terbiasa",28,14,"k"],["説","セツ","penjelasan",28,14,"k"],["将","ショウ","masa depan",28,10,"k"],["力","ちから・リョク","tenaga",28,2,"k"],["熱","あつ-い・ネツ","panas / demam",28,15,"k"],["心","こころ・シン","hati",28,4,"k"],["眠","ねむ-い・ミン","mengantuk",28,10,"k"],["優","やさ-しい・ユウ","baik hati",28,17,"k"],["選","えら-ぶ・セン","memilih",28,15,"k"],["通","かよ-う・ツウ","pergi-pulang / lewat",28,10,"k"],["経","ケイ","melewati / pengalaman",28,11,"k"],
+["喫","キツ","menyesap / minum",29,12,"k"],["辺","へん・あた-り","sekitar",29,5,"k"],["神","かみ・シン","dewa",29,9,"k"],["妻","つま・サイ","istri",29,8,"k"],["忘","わす-れる・ボウ","lupa",29,7,"k"],["側","がわ・ソク","sisi",29,11,"k"],["落","お-ちる・ラク","jatuh",29,12,"k"],["消","き-える・ショウ","padam / hilang",29,10,"k"],["汚","よご-れる・オ","kotor",29,6,"k"],["割","わ-れる・カツ","pecah / membagi",29,12,"k"],["全","ゼン","semua",29,6,"k"],
+["皿","さら","piring",30,5,"k"],["隅","すみ","sudut",30,12,"k"],["机","つくえ・キ","meja",30,6,"k"],["引","ひ-く・イン","menarik",30,4,"k"],["箱","はこ","kotak",30,15,"k"],["予","ヨ","sebelumnya",30,4,"k"],["定","さだ-める・テイ","menetapkan",30,8,"k"],["冷","つめ-たい・レイ","dingin",30,7,"k"],["置","お-く・チ","meletakkan",30,13,"k"],["掛","か-ける","menggantung",30,11,"k"],["片","かた・ヘン","satu sisi / serpihan",30,4,"k"],["復","フク","kembali / mengulang",30,12,"k"],["約","ヤク","janji / kira-kira",30,9,"k"],
+["空","そら・クウ","langit / kosong",31,8,"k"],["港","みなと・コウ","pelabuhan",31,12,"k"],["文","ブン","tulisan / kalimat",31,4,"k"],["務","ム","tugas",31,11,"k"],["園","エン","taman",31,13,"k"],["飛","と-ぶ・ヒ","terbang",31,9,"k"],["機","キ","mesin / kesempatan",31,16,"k"],["普","フ","umum",31,12,"k"],["式","シキ","upacara / gaya",31,6,"k"],["受","う-ける・ジュ","menerima",31,8,"k"],["卒","ソツ","lulus",31,8,"k"],["業","ギョウ","pekerjaan / usaha",31,13,"k"],["連","つ-れる・レン","mengajak / menghubungkan",31,10,"k"],["残","のこ-る・ザン","sisa",31,10,"k"],
+["風","かぜ・フウ","angin",32,9,"k"],["星","ほし・セイ","bintang",32,9,"k"],["雪","ゆき・セツ","salju",32,11,"k"],["夕","ゆう・セキ","senja",32,3,"k"],["牛","うし・ギュウ","sapi",32,4,"k"],["乳","ちち・ニュウ","susu",32,8,"k"],["最","もっと-も・サイ","paling",32,12,"k"],["勝","か-つ・ショウ","menang",32,12,"k"],["負","ま-ける・フ","kalah / menanggung",32,9,"k"],["続","つづ-く・ゾク","berlanjut",32,13,"k"],["直","なお-す・チョク","memperbaiki / lurus",32,8,"k"],["治","なお-る・ジ","sembuh",32,8,"k"],["登","のぼ-る・トウ","mendaki",32,12,"k"],["戻","もど-る・レイ","kembali",32,7,"k"],
+["付","つ-く・フ","menempel",33,5,"k"],["角","かど・カク","sudut",33,7,"k"],["交","コウ","bergaul / bersilang",33,6,"k"],["席","セキ","tempat duduk",33,10,"k"],["荷","に・カ","muatan",33,10,"k"],["以","イ","dengan / sejak",33,5,"k"],["触","さわ-る・ショク","menyentuh",33,13,"k"],["吸","す-う・キュウ","menghisap",33,6,"k"],["伝","つた-える・デン","menyampaikan",33,6,"k"],["投","な-げる・トウ","melempar",33,7,"k"],["曲","ま-がる・キョク","belok / lagu",33,6,"k"],
+["塩","しお・エン","garam",34,13,"k"],["番","バン","nomor / giliran",34,12,"k"],["号","ゴウ","nomor / tanda",34,5,"k"],["甘","あま-い・カン","manis",34,5,"k"],["辛","から-い・シン","pedas",34,7,"k"],["苦","にが-い・ク","pahit",34,8,"k"],["細","ほそ-い・サイ","ramping",34,11,"k"],["踊","おど-る・ヨウ","menari",34,14,"k"],["磨","みが-く・マ","menggosok",34,16,"k"],["換","か-える・カン","menukar",34,12,"k"],["質","シツ","mutu / pertanyaan",34,15,"k"],
+["島","しま・トウ","pulau",35,10,"k"],["村","むら・ソン","desa",35,7,"k"],["葉","は・ヨウ","daun",35,12,"k"],["緑","みどり・リョク","hijau",35,14,"k"],["活","カツ","hidup / aktif",35,9,"k"],["向","む-く・コウ","menghadap",35,6,"k"],["珍","めずら-しい・チン","langka",35,9,"k"],["変","か-わる・ヘン","berubah",35,9,"k"],["捨","す-てる・シャ","membuang",35,11,"k"],["拾","ひろ-う・シュウ","memungut",35,9,"k"],
+["工","コウ","kerajinan / industri",36,3,"k"],["記","キ","mencatat",36,10,"k"],["耳","みみ・ジ","telinga",36,6,"k"],["歯","は・シ","gigi",36,12,"k"],["野","の・ヤ","ladang",36,11,"k"],["菜","な・サイ","sayur",36,11,"k"],["低","ひく-い・テイ","rendah",36,7,"k"],["太","ふと-い・タイ","tebal / gemuk",36,4,"k"],["弱","よわ-い・ジャク","lemah",36,10,"k"],["若","わか-い・ジャク","muda",36,8,"k"],["別","ベツ","lain / berpisah",36,7,"k"],["打","う-つ・ダ","memukul",36,5,"k"],["過","す-ぎる・カ","melewati",36,12,"k"],["違","ちが-う・イ","berbeda",36,13,"k"],["必","かなら-ず・ヒツ","pasti",36,5,"k"]];
+var U=[26,27,28,29,30,31,32,33,34,35,36];
+var so=false,u=-1,ty=0,qt="a",mode="k",deck=[],i=0,flip=false,known={},q={};
+var $=function(s){return document.querySelector(s)};
+function pool(){return D.filter(function(d){var k=d[5]==="k";return (u<0||d[3]===u)&&(ty===0||(mode==="q"&&qt==="c")||(ty===2)===k)&&(!(mode==="q"&&qt==="c")||k)})}
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function speak(t){t=t.split("・")[0].replace(/-/g,"");try{var s=new SpeechSynthesisUtterance(t);s.lang="ja-JP";s.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(s)}catch(e){}}
+function chips(){var h='<button aria-pressed="'+(u<0)+'" data-u="-1">Semua ('+D.length+')</button>';U.forEach(function(n){h+='<button aria-pressed="'+(u===n)+'" data-u="'+n+'">Unit '+n+'</button>'});$("#chips").innerHTML=h;
+ $("#ty").innerHTML=(mode==="q"&&qt==="c")?'':[["Semua jenis",0],["Kata",1],["Kanji tunggal",2]].map(function(t){return '<button aria-pressed="'+(ty===t[1])+'" data-y="'+t[1]+'">'+t[0]+'</button>'}).join("");
+ $("#qt").innerHTML=mode==="q"?[["a","Tebak arti"],["b","Tebak cara baca"],["c","Tebak jumlah coretan"]].map(function(t){return '<button aria-pressed="'+(qt===t[0])+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join(""):''}
+var cache={};
+function loadChar(c,ok,bad){if(cache[c]){ok(cache[c]);return}fetch("https://cdn.jsdelivr.net/npm/hanzi-writer-data-jp@0/"+encodeURIComponent(c)+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){cache[c]=j;ok(j)}).catch(bad)}
+function openStroke(box,ch){
+ if(!box)return;
+ box.innerHTML='<div class="sp"><div id="hw"></div><div class="row" style="justify-content:center"><button class="btn" id="rp">Putar ulang</button></div><div class="sg" id="sg"></div><p class="sm" id="sm"></p></div>';
+ var fb=function(){$("#sm").innerHTML='Animasi tidak bisa dimuat. Fitur ini butuh internet dan tidak jalan di pratinjau Claude, tetapi jalan setelah halaman di-deploy. <a href="https://jisho.org/search/'+encodeURIComponent(ch+" #kanji")+'" target="_blank" rel="noopener">Buka di Jisho</a>'};
+ if(typeof HanziWriter==="undefined"){fb();return}
+ var w=HanziWriter.create($("#hw"),ch,{width:220,height:220,padding:8,showOutline:true,strokeColor:"#F4F7F2",outlineColor:"#3E6B5D",strokeAnimationSpeed:1,delayBetweenStrokes:300,charDataLoader:function(c,ok,bad){loadChar(c,ok,bad)},onLoadCharDataError:fb});
+ w.animateCharacter();
+ $("#rp").onclick=function(){w.animateCharacter()};
+ loadChar(ch,function(j){var h="";for(var k=1;k<=j.strokes.length;k++){var p="";for(var m=0;m<k;m++)p+='<path d="'+j.strokes[m]+'" fill="'+(m===k-1?"#C8102E":"currentColor")+'"/>';h+='<span class="st"><svg viewBox="0 0 1024 1024" aria-hidden="true"><g transform="scale(1,-1) translate(0,-900)">'+p+'</g></svg><i>'+k+'</i></span>'}$("#sg").innerHTML=h},function(){});
+}
+function startDeck(){deck=shuffle(pool());i=0;flip=false;so=false}
+function drawK(){
+ var d=deck[i];var kk=d[0]+(d[5]||"");var kn=known[kk];
+ $("#view").innerHTML='<button class="board" id="bd" aria-label="Balik kartu"><span class="cat">Unit '+d[3]+'</span>'+(kn?'<span class="stamp">hafal</span>':'')+'<span class="jp">'+d[0]+'</span>'+(flip?'<span class="ro">'+d[1]+'</span><span class="id">'+d[2]+'</span>'+(d[4]?'<span class="hint">'+d[4]+' coretan</span>':''):'<span class="hint">Ketuk untuk melihat cara baca dan arti</span>')+'</button>'+
+ '<div class="row"><button class="btn" id="pv"'+(i?'':' disabled')+'>Sebelumnya</button><span class="sp">'+(i+1)+' / '+deck.length+'</span><button class="btn" id="nx"'+(i<deck.length-1?'':' disabled')+'>Berikutnya</button></div>'+
+ '<div class="row"><button class="btn" id="sn">Dengar</button><button class="btn" id="kn">'+(kn?'Belum hafal':'Sudah hafal')+'</button><button class="btn" id="sf">Acak ulang</button></div>'+(d[4]?'<div class="row"><button class="btn" id="st">'+(so?'Tutup urutan coretan':'Lihat urutan coretan')+'</button></div>':'')+'<div id="spw"></div>';
+ $("#bd").onclick=function(){flip=!flip;drawK()};
+ $("#pv").onclick=function(){i--;flip=false;so=false;drawK()};
+ $("#nx").onclick=function(){i++;flip=false;so=false;drawK()};
+ $("#sn").onclick=function(){speak(d[1])};
+ $("#kn").onclick=function(){known[kk]=!known[kk];drawK()};
+ $("#sf").onclick=function(){startDeck();drawK()};
+ if($("#st")){$("#st").onclick=function(){so=!so;drawK()}}
+ if(so&&d[4])openStroke($("#spw"),d[0]);
+}
+function startQ(){var p=shuffle(pool());q={list:p.slice(0,Math.min(10,p.length)),n:0,s:0}}
+function drawQ(){
+ var x=qt==="a"?2:qt==="b"?1:4;
+ if(q.n>=q.list.length){$("#view").innerHTML='<div class="card"><div>Skormu</div><div class="score">'+q.s+' / '+q.list.length+'</div><p>'+(q.s===q.list.length?'Sempurna!':q.s>=q.list.length*.7?'Bagus, tinggal sedikit lagi.':'Coba ulangi lewat kartu hafalan dulu.')+'</p><button class="btn main" id="rt">Main lagi</button></div>';$("#rt").onclick=function(){startQ();drawQ()};return}
+ var d=q.list[q.n];var opts;if(qt==="c"){var ns=[d[4]];shuffle([-3,-2,-1,1,2,3,4]).forEach(function(o){var v=d[4]+o;if(ns.length<4&&v>0&&ns.indexOf(v)<0)ns.push(v)});opts=shuffle(ns.map(function(v){return v===d[4]?d:[0,0,0,0,v]}))}else{var wrong=shuffle(pool().filter(function(e){return e[x]!==d[x]})).slice(0,3);opts=shuffle(wrong.concat([d]))}
+ var h='<div class="q"><div class="ro">Soal '+(q.n+1)+' dari '+q.list.length+' · '+(qt==="a"?'Apa artinya?':qt==="b"?'Bagaimana cara bacanya?':'Berapa jumlah coretannya?')+'</div><div class="jp">'+d[0]+'</div></div><div class="opts">';
+ opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+(qt==="c"?o[x]+' coretan':o[x])+'</button>'});
+ $("#view").innerHTML=h+'</div><div class="row"><button class="btn" id="sn">Dengar</button><span class="sp" id="fb"></span><button class="btn main" id="nx" disabled>Lanjut</button></div><div id="spw"></div>';
+ $("#sn").onclick=function(){speak(d[1])};
+ var done=false;
+ document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){if(done)return;done=true;var ok=opts[+b.dataset.k]===d;if(ok)q.s++;
+  document.querySelectorAll(".opt").forEach(function(e){if(opts[+e.dataset.k]===d)e.classList.add("ok")});if(!ok)b.classList.add("bad");
+  $("#fb").textContent=ok?"Benar!":(qt==="c"?d[4]+" coretan":d[1]+" · "+d[2]);if(qt==="c")openStroke($("#spw"),d[0]);$("#nx").disabled=false;$("#nx").onclick=function(){q.n++;drawQ()}}});
+}
+function render(){chips();$("#tK").setAttribute("aria-selected",mode==="k");$("#tQ").setAttribute("aria-selected",mode==="q");mode==="k"?drawK():drawQ()}
+$("#chips").onclick=function(e){var b=e.target.closest("button");if(!b)return;u=+b.dataset.u;startDeck();startQ();render()};
+$("#qt").onclick=function(e){var b=e.target.closest("button");if(!b)return;qt=b.dataset.t;startQ();render()};
+$("#ty").onclick=function(e){var b=e.target.closest("button");if(!b)return;ty=+b.dataset.y;startDeck();startQ();render()};
+$("#tK").onclick=function(){mode="k";render()};
+$("#tQ").onclick=function(){mode="q";startQ();render()};
+startDeck();startQ();render();
+</script>
+</body>
+</html>
